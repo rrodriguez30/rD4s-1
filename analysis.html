@@ -135,6 +135,66 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 10,000
+Columns: 10
+$ artist.familiarity &lt;dbl&gt; 0.58179377, 0.63063004, 0.48735679, 0.63038233, 0.6…
+$ artist.hotttnesss  &lt;dbl&gt; 0.4019975, 0.4174996, 0.3434284, 0.4542312, 0.40172…
+$ artist.id          &lt;chr&gt; "ARD7TVE1187B99BFB1", "ARMJAGH1187FB546F3", "ARKRRT…
+$ artist.latitude    &lt;dbl&gt; 0.00000, 35.14968, 0.00000, 0.00000, 0.00000, 0.000…
+$ artist.location    &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, …
+$ artist.longitude   &lt;dbl&gt; 0.00000, -90.04892, 0.00000, 0.00000, 0.00000, 0.00…
+$ artist.name        &lt;chr&gt; "Casual", "The Box Tops", "Sonora Santanera", "Adam…
+$ artist.similar     &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, …
+$ artist.terms       &lt;chr&gt; "hip hop", "blue-eyed soul", "salsa", "pop rock", "…
+$ artist.terms_freq  &lt;dbl&gt; 1.0000000, 1.0000000, 1.0000000, 0.9885839, 0.88728…</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 8
+  artist_name           location coordinates         genre_terms     familiarity
+  &lt;chr&gt;                    &lt;dbl&gt; &lt;chr&gt;               &lt;chr&gt;                 &lt;dbl&gt;
+1 Casual                       0 0, 0                hip hop               0.582
+2 The Box Tops                 0 35.14968, -90.04892 blue-eyed soul        0.631
+3 Sonora Santanera             0 0, 0                salsa                 0.487
+4 Adam Ant                     0 0, 0                pop rock              0.630
+5 Gob                          0 0, 0                pop punk              0.651
+6 Jeff And Sheri Easter        0 0, 0                southern gospel       0.535
+7 Rated R                      0 0, 0                breakbeat             0.556
+8 Tweeterfriendly Music        0 0, 0                post-hardcore         0.801
+  hotness song_title  year
+    &lt;dbl&gt;      &lt;dbl&gt; &lt;dbl&gt;
+1   0.402          0     0
+2   0.417          0  1969
+3   0.343          0     0
+4   0.454          0  1982
+5   0.402          0  2007
+6   0.385          0     0
+7   0.262          0     0
+8   0.606          0     0</code></pre>
+</div>
+</div>
+<p><code>artist.familiarity</code> measures how familiar an artist is to listeners, on a scale from 0 to 1. <code>artist.hotttnesss</code> measures the artist’s popularity when the data was downloaded in December 2010, also on a scale from 0 to 1.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  coordinate_status artists
+  &lt;chr&gt;               &lt;int&gt;
+1 placeholder          2836
+2 usable               1616</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="analysis_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
 
 </main>
 <!-- /main column -->

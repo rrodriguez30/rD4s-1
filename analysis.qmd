@@ -104,3 +104,84 @@ ggplot(
     caption = "Gray lines show all songs that reached the top 10."
   )
 ```
+
+```{r}
+#| cache: true
+music <- read_csv("data/music.csv", show_col_types = FALSE)
+```
+
+```{r}
+music |>
+  select(starts_with("artist.")) |>
+  glimpse()
+```
+
+```{r}
+music |>
+  transmute(
+    artist_name = artist.name,
+    location = artist.location,
+    coordinates = paste(artist.latitude, artist.longitude, sep = ", "),
+    genre_terms = artist.terms,
+    familiarity = artist.familiarity,
+    hotness = artist.hotttnesss,
+    song_title = song.title,
+    year = song.year
+  ) |>
+  slice_head(n = 8) |>
+  print(width = Inf)
+```
+
+`artist.familiarity` measures how familiar an artist is to listeners, on a scale
+from 0 to 1. `artist.hotttnesss` measures the artist's popularity when the data
+was downloaded in December 2010, also on a scale from 0 to 1.
+
+```{r}
+music |>
+  distinct(artist.id, artist.name, artist.latitude, artist.longitude) |>
+  mutate(
+    coordinate_status = if_else(
+      coalesce(artist.latitude == 0, FALSE) &
+        coalesce(artist.longitude == 0, FALSE),
+      "placeholder",
+      "usable"
+    )
+  ) |>
+  count(coordinate_status, name = "artists")
+```
+
+```{r}
+world <- map_data("world")
+
+music |>
+  filter(!(artist.latitude == 0 & artist.longitude == 0)) |>
+  mutate(genre = case_when(
+    str_detect(artist.terms, "rock")  ~ "Rock",
+    str_detect(artist.terms, "pop")   ~ "Pop",
+    str_detect(artist.terms, "blues") ~ "Blues",
+    str_detect(artist.terms, "jazz")  ~ "Jazz",
+    str_detect(artist.terms, "metal") ~ "Metal"
+  )) |>
+  filter(!is.na(genre)) |>
+  ggplot() +
+  geom_map(
+    data = world, map = world,
+    aes(map_id = region),
+    fill = "gray90", color = "gray70", linewidth = 0.2
+  ) +
+  geom_point(
+    aes(x = artist.longitude, y = artist.latitude, color = genre),
+    alpha = 0.5, size = 0.7
+  ) +
+  expand_limits(x = world$long, y = world$lat) +
+  labs(
+    title = "Geographic distribution of top 5 genres",
+    subtitle = "Blues concentrates in the US; metal shows strong European presence",
+    x = NULL,
+    y = NULL,
+    color = "Genre",
+    caption = "Source: Million Song Dataset teaching CSV"
+  ) +
+  theme_minimal() +
+  theme(axis.text = element_blank(), axis.ticks = element_blank())
+```
